@@ -1,0 +1,137 @@
+export default function GroupTherapyActivity() {
+  const emotionCards = [
+    {
+      emoji: "😊",
+      title: "ความสุข",
+      desc: "สิ่งที่ทำให้ฉันมีความสุขวันนี้"
+    },
+    {
+      emoji: "😢",
+      title: "ความเศร้า",
+      desc: "เรื่องที่ฉันอยากระบายหรือให้คนเข้าใจ"
+    },
+    {
+      emoji: "😡",
+      title: "ความโกรธ",
+      desc: "เวลาฉันโกรธ ฉันมักจะ..."
+    },
+    {
+      emoji: "😰",
+      title: "ความกังวล",
+      desc: "สิ่งที่ฉันกำลังกังวลอยู่ตอนนี้"
+    },
+    {
+      emoji: "💪",
+      title: "พลังใจ",
+      desc: "สิ่งที่ช่วยให้ฉันผ่านช่วงยากลำบาก"
+    },
+    {
+      emoji: "🌈",
+      title: "ความหวัง",
+      desc: "สิ่งที่ฉันอยากให้เกิดขึ้นในอนาคต"
+    }
+  ];
+
+  const activityQuestions = [
+    "วันนี้คุณรู้สึกอย่างไร?",
+    "ถ้าความรู้สึกของคุณเป็นสี จะเป็นสีอะไร เพราะอะไร?",
+    "มีอะไรที่อยากบอกตัวเองในวันนี้ไหม?",
+    "อะไรคือสิ่งเล็ก ๆ ที่ทำให้คุณยิ้มได้?",
+    "ใครคือคนที่ทำให้คุณรู้สึกปลอดภัย?",
+    "หากคุณให้กำลังใจตัวเองได้ 1 ประโยค จะพูดว่าอะไร?"
+  ];
+
+  const positiveWords = [
+    "เข้มแข็ง", "มีคุณค่า", "กล้าหาญ", "อ่อนโยน", "สำคัญ",
+    "มีพลัง", "อบอุ่น", "น่ารัก", "ไม่โดดเดี่ยว", "มีความหวัง",
+    "พักได้", "เก่งมาก", "ภูมิใจในตัวเอง", "ค่อย ๆ ไปก็ได้", "คุณทำได้"
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-blue-100 p-6">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center mb-10">
+          <h1 className="text-5xl font-bold text-purple-700 mb-4">
+            🌷 Healing Together 🌷
+          </h1>
+          <p className="text-xl text-gray-700">
+            พื้นที่ปลอดภัยสำหรับการแบ่งปันความรู้สึกและการเยียวยาใจ
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6 mb-10">
+          {emotionCards.map((card, index) => (
+            <div
+              key={index}
+              className="bg-white/80 backdrop-blur rounded-3xl shadow-xl p-6 hover:scale-105 transition-all duration-300 border border-white"
+            >
+              <div className="text-6xl mb-4 text-center">{card.emoji}</div>
+              <h2 className="text-2xl font-bold text-center text-purple-700 mb-3">
+                {card.title}
+              </h2>
+              <p className="text-gray-700 text-center text-lg">
+                {card.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-8 mb-10">
+          <div className="bg-white/80 rounded-3xl shadow-xl p-8">
+            <h2 className="text-3xl font-bold text-pink-600 mb-6 flex items-center gap-2">
+              💬 คำถามชวนพูดคุย
+            </h2>
+            <div className="space-y-4">
+              {activityQuestions.map((question, index) => (
+                <div
+                  key={index}
+                  className="bg-pink-50 border-l-4 border-pink-400 rounded-xl p-4 text-lg text-gray-700"
+                >
+                  {index + 1}. {question}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="bg-white/80 rounded-3xl shadow-xl p-8">
+            <h2 className="text-3xl font-bold text-blue-600 mb-6 flex items-center gap-2">
+              🌼 คำพลังบวก
+            </h2>
+            <div className="flex flex-wrap gap-3">
+              {positiveWords.map((word, index) => (
+                <div
+                  key={index}
+                  className="bg-gradient-to-r from-purple-400 to-pink-400 text-white px-5 py-3 rounded-full text-lg font-semibold shadow-md hover:scale-105 transition"
+                >
+                  {word}
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 bg-blue-50 rounded-2xl p-6 border border-blue-200">
+              <h3 className="text-2xl font-bold text-blue-700 mb-3">
+                ✨ กิจกรรมแนะนำ
+              </h3>
+              <ul className="space-y-3 text-lg text-gray-700 list-disc pl-5">
+                <li>ให้สมาชิกเลือกการ์ดอารมณ์ที่ตรงกับตัวเอง</li>
+                <li>แชร์เหตุผลว่าทำไมถึงเลือกการ์ดนั้น</li>
+                <li>ให้เพื่อนในกลุ่มพูดคำพลังบวกให้กัน</li>
+                <li>ปิดท้ายด้วยการให้ทุกคนพูดสิ่งดี ๆ กับตัวเอง</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white/80 rounded-3xl shadow-xl p-10 text-center">
+          <div className="text-6xl mb-4">🤍</div>
+          <h2 className="text-4xl font-bold text-purple-700 mb-4">
+            คุณไม่ได้อยู่คนเดียว
+          </h2>
+          <p className="text-2xl text-gray-700 leading-relaxed">
+            ทุกความรู้สึกมีความหมาย และทุกคนสมควรได้รับการรับฟัง
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
